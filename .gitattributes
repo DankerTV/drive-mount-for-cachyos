@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.qml text eol=lf
+*.cpp text eol=lf
+*.txt text eol=lf
+PKGBUILD text eol=lf
+*.desktop text eol=lf

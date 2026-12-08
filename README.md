@@ -1,0 +1,30 @@
+# CachyOS Drive Mount
+
+A touch-friendly native app for CachyOS Handheld. It uses a large, readable four-screen flow: choose a drive, choose where it appears, review, then finish. It follows the systemd mount-file method in the [official CachyOS automount instructions](https://wiki.cachyos.org/configuration/automount_with_fstab/) and leaves `/etc/fstab` alone.
+
+## What it does
+
+- Finds unmounted formatted partitions using `lsblk` and identifies them by UUID.
+- Hides partitions that are already mounted, including the running system's root and boot partitions.
+- Suggests a folder under `/mnt` based on the drive label; the user can edit it.
+- Uses systemd `.mount` units, `nofail`, and the NTFS3 driver when the selected filesystem is NTFS.
+- Requests one approval through the active desktop's PolicyKit prompt, validates the unit, then enables and starts it.
+
+## Build and install on CachyOS
+
+This source folder is not itself a compiled desktop app. To build a local package on CachyOS, copy the folder to the CachyOS device and run:
+
+```bash
+makepkg -si
+```
+
+The package manager will resolve build and runtime dependencies. After installation, launch **Drive Mount** from the application menu. The app requires CachyOS Handheld's KDE Plasma desktop session, a running systemd system, and the session's PolicyKit agent.
+
+## Files
+
+- `main.cpp`, `Main.qml`, `CMakeLists.txt`: native Qt Quick application and touch interface.
+- `apply-mount.sh`: privileged, narrowly scoped helper embedded into the app and invoked through `pkexec`.
+- `cachyos-automount.desktop`: application menu launcher.
+- `PKGBUILD`: local Arch/CachyOS package recipe.
+
+The interaction preview is in `automount-handheld-preview.html` one folder above. This package source has not been compiled or run on CachyOS in this Windows workspace.
