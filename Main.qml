@@ -41,10 +41,23 @@ ApplicationWindow {
         height: 72
         background: Rectangle { color: "#151d29"; border.color: "#2b394d" }
         RowLayout {
-            anchors.fill: parent; anchors.leftMargin: 20; anchors.rightMargin: 20
-            Label { text: "▤"; font.pixelSize: 28; color: "#8db7ff" }
-            Label { text: qsTr("Drive Mount"); font.pixelSize: 21; font.bold: true; color: "#f5f7fb"; Layout.fillWidth: true }
-            ToolButton { text: qsTr("Refresh"); font.pixelSize: 16; onClicked: backend.refresh() }
+            anchors.fill: parent; anchors.leftMargin: 16; anchors.rightMargin: 12; spacing: 8
+            Label { text: "▤"; font.pixelSize: 25; color: "#00c9b5" }
+            Label { text: qsTr("Drive Mount"); font.pixelSize: 19; font.bold: true; color: "#f5f7fb" }
+            Item { Layout.fillWidth: true }
+            Image {
+                source: "qrc:/cachyos-automount/cachyos-logo.svg"
+                sourceSize.width: 30; sourceSize.height: 30
+                Layout.preferredWidth: 25; Layout.preferredHeight: 25
+                fillMode: Image.PreserveAspectFit
+                Accessible.name: qsTr("CachyOS logo")
+            }
+            ColumnLayout {
+                spacing: 1
+                Label { text: qsTr("For CachyOS"); color: "#d8fff8"; font.pixelSize: 12; font.bold: true }
+                Label { text: qsTr("Community app · unofficial"); color: "#8fa8aa"; font.pixelSize: 10 }
+            }
+            ToolButton { text: qsTr("Refresh"); font.pixelSize: 15; onClicked: backend.refresh() }
         }
     }
 
@@ -71,14 +84,14 @@ ApplicationWindow {
                     highlighted: window.selectedUuid === modelData.uuid
                     background: Rectangle {
                         radius: 20
-                        color: highlighted ? "#22334a" : "#1a2230"
+                        color: highlighted ? "#153537" : "#1a2230"
                         border.width: highlighted ? 2 : 1
-                        border.color: highlighted ? "#80afff" : "#344257"
+                        border.color: highlighted ? "#25d4c3" : "#344257"
                     }
                     contentItem: RowLayout {
                         spacing: 14
                         Rectangle { Layout.preferredWidth: 54; Layout.preferredHeight: 54; radius: 17; color: "#2b394e"
-                            Label { anchors.centerIn: parent; text: "▤"; font.pixelSize: 25; color: "#a8c6ff" } }
+                            Label { anchors.centerIn: parent; text: "▤"; font.pixelSize: 25; color: "#61e3d6" } }
                         ColumnLayout { Layout.fillWidth: true; spacing: 4
                             Label { text: modelData.name; color: "#f5f7fb"; font.pixelSize: 18; font.bold: true; elide: Text.ElideRight; Layout.fillWidth: true }
                             Label { text: modelData.kind + " · " + modelData.fstype + "\n" + modelData.device; color: "#a9b7ca"; font.pixelSize: 14; lineHeight: 1.1; elide: Text.ElideMiddle; Layout.fillWidth: true }
@@ -113,7 +126,7 @@ ApplicationWindow {
                 Label { text: qsTr("Choose a folder. Your files will be available there after each startup."); color: "#a9b7ca"; font.pixelSize: 17; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                 Rectangle { Layout.fillWidth: true; implicitHeight: 86; radius: 19; color: "#1a2230"; border.color: "#344257"
                     RowLayout { anchors.fill: parent; anchors.margins: 14; spacing: 14
-                        Label { text: "▤"; font.pixelSize: 26; color: "#a8c6ff" }
+                        Label { text: "▤"; font.pixelSize: 26; color: "#61e3d6" }
                         ColumnLayout { Layout.fillWidth: true
                             Label { text: window.selectedName; color: "#f5f7fb"; font.pixelSize: 18; font.bold: true }
                             Label { text: window.selectedDevice + " · " + window.selectedFs; color: "#a9b7ca"; font.pixelSize: 14 }
@@ -172,13 +185,18 @@ ApplicationWindow {
         background: Rectangle { color: "#141b26"; border.color: "#2b394d" }
         RowLayout {
             anchors.fill: parent; anchors.leftMargin: 16; anchors.rightMargin: 16; spacing: 10
-            Button { text: qsTr("Back"); visible: window.page > 0 && window.page < 3; Layout.preferredWidth: 108; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16; onClicked: window.page-- }
+            Button { text: qsTr("Back"); visible: window.page > 0 && window.page < 3; Layout.preferredWidth: 108; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16; onClicked: window.page--
+                background: Rectangle { radius: 14; color: parent.down ? "#253844" : "#202a39"; border.color: "#3b6060" }
+                contentItem: Label { text: parent.text; color: "#d8fff8"; font: parent.font; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            }
             Item { Layout.fillWidth: true }
             Button {
                 visible: window.page === 0 || window.page === 1
                 text: qsTr("Continue")
                 enabled: window.page !== 0 || window.selectedUuid !== ""
                 Layout.preferredWidth: 164; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16
+                background: Rectangle { radius: 14; color: parent.enabled ? (parent.down ? "#009d91" : "#25d4c3") : "#34504f" }
+                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 onClicked: { if (window.page === 0) window.page = 1; else { Qt.inputMethod.hide(); window.page = 2 } }
             }
             Button {
@@ -186,9 +204,14 @@ ApplicationWindow {
                 text: backend.busy ? qsTr("Setting up…") : qsTr("Set up drive")
                 enabled: !backend.busy
                 Layout.preferredWidth: 184; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16
+                background: Rectangle { radius: 14; color: parent.enabled ? (parent.down ? "#009d91" : "#25d4c3") : "#34504f" }
+                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 onClicked: backend.setup(window.selectedUuid, window.mountPath)
             }
-            Button { visible: window.page === 3; text: qsTr("Done"); Layout.preferredWidth: 136; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16; onClicked: Qt.quit() }
+            Button { visible: window.page === 3; text: qsTr("Done"); Layout.preferredWidth: 136; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16; onClicked: Qt.quit()
+                background: Rectangle { radius: 14; color: "#25d4c3" }
+                contentItem: Label { text: parent.text; color: "#092322"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            }
         }
     }
 

@@ -8,7 +8,7 @@ qt_add_executable(cachyos-automount main.cpp)
 qt_add_qml_module(cachyos-automount URI CachyAutomount VERSION 1.0 QML_FILES Main.qml)
 qt_add_resources(cachyos-automount "mount-helper"
   PREFIX "/cachyos-automount"
-  FILES apply-mount.sh
+  FILES apply-mount.sh cachyos-logo.svg
 )
 target_link_libraries(cachyos-automount PRIVATE Qt6::Quick Qt6::Qml)
 install(TARGETS cachyos-automount RUNTIME DESTINATION bin)

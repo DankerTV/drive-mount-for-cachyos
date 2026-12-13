@@ -23,8 +23,13 @@ The package manager will resolve build and runtime dependencies. After installat
 ## Files
 
 - `main.cpp`, `Main.qml`, `CMakeLists.txt`: native Qt Quick application and touch interface.
+- `cachyos-logo.svg`: unmodified CachyOS logo used as a platform identifier in the interface.
 - `apply-mount.sh`: privileged, narrowly scoped helper embedded into the app and invoked through `pkexec`.
 - `cachyos-automount.desktop`: application menu launcher.
 - `PKGBUILD`: local Arch/CachyOS package recipe.
 
-The interaction preview is in `automount-handheld-preview.html` one folder above. This package source has not been compiled or run on CachyOS in this Windows workspace.
+The interaction preview is in `automount-handheld-preview.html` in this folder. This package source has not been compiled or run on CachyOS in this Windows workspace.
+
+## Branding
+
+The interface includes the unmodified CachyOS logo from the [official CachyOS website repository](https://github.com/CachyOS/website/blob/develop/src/assets/images/logo.svg) to identify the intended platform. The logo is displayed at its original proportions beside a compatibility label. **Drive Mount is an independent community utility; it is not an official CachyOS app and is not endorsed by the CachyOS project.** CachyOS names, logos, and artwork remain the property of their respective rights holders. See the [CachyOS trademark policy](https://wiki.cachyos.org/policy/trademark_policy/).
