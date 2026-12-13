@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Install build and runtime dependencies
-        run: pacman -Syu --noconfirm --needed git shadow cmake ninja qt6-base qt6-declarative qt6-svg systemd util-linux polkit
+        run: pacman -Syu --noconfirm --needed git shadow cmake ninja qt6-base qt6-declarative qt6-svg qt6-wayland systemd util-linux polkit curl file fuse2 patchelf squashfs-tools
 
       - name: Build package
         run: |
@@ -27,9 +27,25 @@ jobs:
           runuser -u builder -- makepkg --noconfirm --cleanbuild
           find . -maxdepth 1 -type f -name '*.pkg.tar.zst' -print -quit | grep -q .
 
+      - name: Build AppImage
+        run: |
+          cmake -S . -B appimage-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build appimage-build --parallel
+          DESTDIR="$PWD/AppDir" cmake --install appimage-build
+          mkdir -p tools
+          curl --fail --location --output tools/linuxdeploy.AppImage https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl --fail --location --output tools/linuxdeploy-plugin-qt.AppImage https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x tools/linuxdeploy.AppImage tools/linuxdeploy-plugin-qt.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 QML_SOURCES_PATHS="$GITHUB_WORKSPACE" EXTRA_QT_MODULES=svg EXTRA_PLATFORM_PLUGINS='libqwayland-egl.so;libqwayland-generic.so' ./tools/linuxdeploy.AppImage --appdir AppDir --desktop-file AppDir/usr/share/applications/cachyos-automount.desktop --plugin qt --output appimage
+          appimage="$(find . -maxdepth 1 -type f -name '*.AppImage' -print -quit)"
+          test -n "$appimage"
+          mv "$appimage" "Drive-Mount-${GITHUB_REF_NAME}-x86_64.AppImage"
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
           name: Drive Mount ${{ github.ref_name }}
           generate_release_notes: true
-          files: '*.pkg.tar.zst'
+          files: |
+            *.AppImage
+            cachyos-automount-[0-9]*-x86_64.pkg.tar.zst

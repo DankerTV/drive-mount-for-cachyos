@@ -2,7 +2,7 @@
 Name=Drive Mount
 Comment=Set a drive to mount automatically at startup
 Exec=cachyos-automount
-Icon=drive-harddisk
+Icon=drive-mount
 Terminal=false
 Type=Application
 Categories=System;Utility;

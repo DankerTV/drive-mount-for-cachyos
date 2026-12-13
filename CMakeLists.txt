@@ -13,3 +13,4 @@ qt_add_resources(cachyos-automount "mount-helper"
 target_link_libraries(cachyos-automount PRIVATE Qt6::Quick Qt6::Qml)
 install(TARGETS cachyos-automount RUNTIME DESTINATION bin)
 install(FILES cachyos-automount.desktop DESTINATION share/applications)
+install(FILES drive-mount.svg DESTINATION share/icons/hicolor/scalable/apps)
