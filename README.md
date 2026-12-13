@@ -20,6 +20,8 @@ makepkg -si
 
 The package manager will resolve build and runtime dependencies. After installation, launch **Drive Mount** from the application menu. The app requires CachyOS Handheld's KDE Plasma desktop session, a running systemd system, and the session's PolicyKit agent.
 
+Prebuilt CachyOS packages are attached to the [GitHub Releases](https://github.com/DankerTV/drive-mount-for-cachyos/releases) page when a version is published. Download the `.pkg.tar.zst` asset and open it with CachyOS Package Installer, or install it from a terminal with `sudo pacman -U ./cachyos-automount-*.pkg.tar.zst`.
+
 ## Files
 
 - `main.cpp`, `Main.qml`, `CMakeLists.txt`: native Qt Quick application and touch interface.
@@ -27,6 +29,7 @@ The package manager will resolve build and runtime dependencies. After installat
 - `apply-mount.sh`: privileged, narrowly scoped helper embedded into the app and invoked through `pkexec`.
 - `cachyos-automount.desktop`: application menu launcher.
 - `PKGBUILD`: local Arch/CachyOS package recipe.
+- `.github/workflows/release.yml`: builds the Arch package and attaches it to tagged GitHub releases.
 
 The interaction preview is in `automount-handheld-preview.html` in this folder. This package source has not been compiled or run on CachyOS in this Windows workspace.
 

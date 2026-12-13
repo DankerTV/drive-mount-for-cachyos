@@ -1,0 +1,35 @@
+name: Build CachyOS package release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Install build and runtime dependencies
+        run: pacman -Syu --noconfirm --needed git shadow cmake ninja qt6-base qt6-declarative qt6-svg systemd util-linux polkit
+
+      - name: Build package
+        run: |
+          useradd --create-home builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          runuser -u builder -- makepkg --noconfirm --cleanbuild
+          find . -maxdepth 1 -type f -name '*.pkg.tar.zst' -print -quit | grep -q .
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Drive Mount ${{ github.ref_name }}
+          generate_release_notes: true
+          files: '*.pkg.tar.zst'
