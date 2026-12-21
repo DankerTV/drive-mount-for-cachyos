@@ -196,7 +196,7 @@ ApplicationWindow {
                 enabled: window.page !== 0 || window.selectedUuid !== ""
                 Layout.preferredWidth: 164; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16
                 background: Rectangle { radius: 14; color: parent.enabled ? (parent.down ? "#009d91" : "#25d4c3") : "#34504f" }
-                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font.pixelSize: parent.font.pixelSize; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 onClicked: { if (window.page === 0) window.page = 1; else { Qt.inputMethod.hide(); window.page = 2 } }
             }
             Button {
@@ -205,12 +205,12 @@ ApplicationWindow {
                 enabled: !backend.busy
                 Layout.preferredWidth: 184; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16
                 background: Rectangle { radius: 14; color: parent.enabled ? (parent.down ? "#009d91" : "#25d4c3") : "#34504f" }
-                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                contentItem: Label { text: parent.text; color: parent.enabled ? "#092322" : "#91aaa8"; font.pixelSize: parent.font.pixelSize; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 onClicked: backend.setup(window.selectedUuid, window.mountPath)
             }
             Button { visible: window.page === 3; text: qsTr("Done"); Layout.preferredWidth: 136; Layout.preferredHeight: 54; Layout.minimumHeight: 50; Layout.alignment: Qt.AlignVCenter; font.pixelSize: 16; onClicked: Qt.quit()
                 background: Rectangle { radius: 14; color: "#25d4c3" }
-                contentItem: Label { text: parent.text; color: "#092322"; font: parent.font; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                contentItem: Label { text: parent.text; color: "#092322"; font.pixelSize: parent.font.pixelSize; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
             }
         }
     }
