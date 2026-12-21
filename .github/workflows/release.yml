@@ -37,7 +37,7 @@ jobs:
           curl --fail --location --output tools/linuxdeploy-plugin-qt.AppImage https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
           chmod +x tools/linuxdeploy.AppImage tools/linuxdeploy-plugin-qt.AppImage
           chown -R builder:builder appimage-build AppDir tools
-          runuser -u builder -- env APPIMAGE_EXTRACT_AND_RUN=1 QML_SOURCES_PATHS="$GITHUB_WORKSPACE" EXTRA_QT_MODULES=svg EXTRA_PLATFORM_PLUGINS='libqwayland.so' ./tools/linuxdeploy.AppImage --appdir AppDir --desktop-file AppDir/usr/share/applications/cachyos-automount.desktop --plugin qt --output appimage
+          runuser -u builder -- env APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 QML_SOURCES_PATHS="$GITHUB_WORKSPACE" EXTRA_QT_MODULES=svg EXTRA_PLATFORM_PLUGINS='libqwayland.so' ./tools/linuxdeploy.AppImage --appdir AppDir --desktop-file AppDir/usr/share/applications/cachyos-automount.desktop --plugin qt --output appimage
           appimage="$(find . -maxdepth 1 -type f -name '*.AppImage' -print -quit)"
           test -n "$appimage"
           mv "$appimage" "Drive-Mount-${GITHUB_REF_NAME}-x86_64.AppImage"

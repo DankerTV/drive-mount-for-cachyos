@@ -1,5 +1,5 @@
 pkgname=cachyos-automount
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Touch-friendly drive automount setup for CachyOS Handheld'
 arch=('x86_64')
